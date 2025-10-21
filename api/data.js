@@ -7,7 +7,7 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: "Missing Twitch env vars" });
   }
 
-  const r = await fetch(`https://api.twitch.tv/helix/users/follows?to_id=${userId}`, {
+  const r = await fetch(`https://api.twitch.tv/helix/channels/followers?broadcaster_id=${userId}`, {
     headers: {
       "Client-ID": clientId,
       "Authorization": `Bearer ${token}`
